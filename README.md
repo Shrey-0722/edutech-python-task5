@@ -16,7 +16,7 @@ Python_Task5/
 │   └── automation.png
 └── README.md             
 
-## 📝 Script Descriptions
+## Descriptions
 
 ### 1. `file_handling.py` 
 | Section             | Operation | Description                                                 |
@@ -184,7 +184,7 @@ Exiting the program...
 
 ---
 
-## 📊 Data Files
+## Data Files
 
 ### `data.txt`
 ```
@@ -213,7 +213,7 @@ Om,20,A
 
 ---
 
-## 🖼️ Screenshots
+## Screenshots
 
 ### File Handling Output
 ![file_handling output](screenshots/file_handling.png)
@@ -225,6 +225,45 @@ Om,20,A
 
 
 ## Interview Questions
+
+### Q1. Why do we need external data storage in Python?
+External data storage allows programs to **persist data beyond runtime**. Without it, all variables and data are lost when the program ends. Files (`.txt`, `.csv`, `.json`) let us save, retrieve, and share data across sessions and between different applications.
+
+### Q2. What are the common file formats used for external data storage?
+
+| Format | Best  | Python Module |
+|--------|----------|---------------|
+| `.txt` | Simple text, logs, notes | Built-in `open()` |
+| `.csv` | Tabular/structured data (rows & columns) | `csv` |
+| `.json` | Nested/hierarchical data, API communication | `json` |
+
+### Q3. How do you handle file path errors in Python?
+Using `try/except` blocks to catch `FileNotFoundError`:
+```python
+try:
+    with open("data.csv", "r") as file:
+        print(file.read())
+except FileNotFoundError:
+    print("File not found")
+```
+This prevents the program from crashing when a file doesn't exist.
+
+### Q4. How do you append data dynamically to a file?
+Use the `"a"` (append) mode to add new data without overwriting existing content:
+```python
+with open("data.csv", "a", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow([name, age, grade])
+```
+This is used in `automation.py` to add student records dynamically based on user input.
+
+### Q5. What is the difference between `json.dump()` and `json.dumps()`?
+- `json.dump(data, file)` — writes JSON directly to a **file object**
+- `json.dumps(data)` — returns JSON as a **string** (useful for printing or sending over network)
+
+---
+
+## Deliverables
 
 ### 1. What is the difference between `'w'` and `'a'` file modes?
 
